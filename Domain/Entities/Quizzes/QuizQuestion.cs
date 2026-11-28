@@ -1,4 +1,6 @@
-﻿namespace exam_system.Domain.Entities.Quizzes
+﻿using exam_system.Domain.Entities.Questions;
+
+namespace exam_system.Domain.Entities.Quizzes
 {
     public class QuizQuestion
     {
