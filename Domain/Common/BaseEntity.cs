@@ -1,5 +1,6 @@
 namespace exam_system.Domain.Common;
 
-public abstract class BaseEntity
+public abstract class BaseEntity<TKey>
 {
+    public TKey Id { get; set; } = default!;
 }
