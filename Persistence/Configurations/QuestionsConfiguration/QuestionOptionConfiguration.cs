@@ -21,11 +21,17 @@ namespace exam_system.Persistence.Configurations.QuestionsConfiguration
                 x.OptionId,
                 x.IsDeleted
             });
-
+            builder.HasIndex(x => new
+            {
+                x.QuestionId,
+                x.OrderIndex
+            })
+             .IsUnique()
+             .HasFilter("[IsDeleted] = 0");
             builder.HasIndex(x => x.QuestionId)
                 .IsUnique()
                 .HasFilter("[IsCorrect] = 1 AND [IsDeleted] = 0");
-
+            builder.HasQueryFilter(x => !x.IsDeleted);
             builder.HasOne(x => x.Question)
                 .WithMany(x => x.QuestionOptions)
                 .HasForeignKey(x => x.QuestionId)

@@ -29,7 +29,7 @@ namespace exam_system.Persistence.Configurations.QuizConfiguration
             })
             .IsUnique()
             .HasFilter("[IsDeleted] = 0");
-
+            builder.HasQueryFilter(x => !x.IsDeleted);
             builder.HasOne(x => x.Quiz)
                 .WithMany(x => x.QuizQuestions)
                 .HasForeignKey(x => x.QuizId)

@@ -453,11 +453,6 @@ namespace exam_system.Persistence.Migrations
                     b.Property<bool>("EmailConfirmed")
                         .HasColumnType("bit");
 
-                    b.Property<int>("FailedLoginAttempts")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
-                        .HasDefaultValue(0);
-
                     b.Property<string>("FullName")
                         .IsRequired()
                         .HasMaxLength(100)
@@ -795,6 +790,10 @@ namespace exam_system.Persistence.Migrations
                         .HasFilter("[IsCorrect] = 1 AND [IsDeleted] = 0");
 
                     b.HasIndex("OptionId", "IsDeleted");
+
+                    b.HasIndex("QuestionId", "OrderIndex")
+                        .IsUnique()
+                        .HasFilter("[IsDeleted] = 0");
 
                     b.ToTable("QuestionOptions", (string)null);
                 });

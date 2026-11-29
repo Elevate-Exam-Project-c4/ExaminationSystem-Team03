@@ -1,4 +1,5 @@
 using exam_system.Domain.Entities.Identity;
+using exam_system.Persistence;
 using exam_system.Persistence.Context;
 using FluentValidation;
 using MediatR;
@@ -9,15 +10,7 @@ using System.Reflection;
 var builder = WebApplication.CreateBuilder(args);
   
 
-builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlServer(
-        builder.Configuration.GetConnectionString("DefaultConnection")));
-
-builder.Services
-    .AddIdentityCore<ApplicationUser>()
-    .AddEntityFrameworkStores<AppDbContext>()
-    .AddDefaultTokenProviders();
-builder.Services.AddDataProtection();
+builder.Services.AddPersistence(builder.Configuration);
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();

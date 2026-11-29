@@ -24,8 +24,7 @@ namespace exam_system.Persistence.Configurations.IdentityConfiguration
                 .HasMaxLength(20)
                 .IsRequired();
 
-            builder.Property(x => x.FailedLoginAttempts)
-                .HasDefaultValue(0);
+            
 
             builder.Property(x => x.CreatedAt)
                 .IsRequired();

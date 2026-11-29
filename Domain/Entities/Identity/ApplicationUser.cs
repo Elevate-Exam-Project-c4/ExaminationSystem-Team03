@@ -14,8 +14,6 @@ namespace exam_system.Domain.Entities.Identity
         public AccountStatus AccountStatus { get; set; }
             = AccountStatus.Pending;
 
-        public int FailedLoginAttempts { get; set; }
-
         public DateTime? LastActivityAt { get; set; }
 
         public DateTime CreatedAt { get; set; }
