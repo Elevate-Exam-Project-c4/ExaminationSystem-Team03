@@ -1,9 +1,9 @@
-﻿using exam_system.Features.Diplomas.AdminCreateDiploma.Requests;
+﻿using exam_system.Features.Diplomas.AdminCreateDiploma.Commands;
 using FluentValidation;
 
 namespace exam_system.Features.Diplomas.AdminCreateDiploma.Validators;
 
-public class CreateDiplomaValidator : AbstractValidator<CreateDiplomaRequest>
+public class CreateDiplomaValidator : AbstractValidator<CreateDiplomaCommand>
 {
     public CreateDiplomaValidator()
     {
