@@ -18,12 +18,16 @@ public class CreateDiplomaHandler : IRequestHandler<CreateDiplomaCommand, Guid>
         CreateDiplomaCommand request,
         CancellationToken cancellationToken)
     {
+        var now = DateTime.UtcNow;
+
         var diploma = new Diploma
         {
             Title = request.Title.Trim(),
             Description = string.IsNullOrWhiteSpace(request.Description)
                 ? null
-                : request.Description.Trim()
+                : request.Description.Trim(),
+            CreatedAt = now,
+            UpdatedAt = now
         };
 
         await _context.Diplomas.AddAsync(diploma, cancellationToken);

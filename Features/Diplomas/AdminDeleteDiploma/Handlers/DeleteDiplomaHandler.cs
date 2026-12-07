@@ -40,8 +40,11 @@ public class DeleteDiplomaHandler
             return DeleteDiplomaResult.HasActiveEnrollments;
         }
 
+        var now = DateTime.UtcNow;
+
         diploma.IsDeleted = true;
-        diploma.DeletedAt = DateTime.UtcNow;
+        diploma.DeletedAt = now;
+        diploma.UpdatedAt = now;
 
         await _context.SaveChangesAsync(cancellationToken);
 

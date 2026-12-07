@@ -36,6 +36,8 @@ public class UpdateDiplomaHandler
             ? null
             : request.Description.Trim();
 
+        diploma.UpdatedAt = DateTime.UtcNow;
+
         await _context.SaveChangesAsync(cancellationToken);
 
         return true;
