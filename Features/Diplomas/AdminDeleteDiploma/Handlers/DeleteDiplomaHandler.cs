@@ -1,6 +1,7 @@
 ﻿
+using exam_system.Domain.Entities.Diplomas;
 using exam_system.Features.Diplomas.AdminDeleteDiploma.Commands;
-using exam_system.Persistence.Context;
+using exam_system.Persistence.DataAccess;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
@@ -9,18 +10,22 @@ namespace exam_system.Features.Diplomas.AdminDeleteDiploma.Handlers;
 public class DeleteDiplomaHandler
     : IRequestHandler<DeleteDiplomaCommand, DeleteDiplomaResult>
 {
-    private readonly AppDbContext _context;
+    private readonly IGenericRepository<Diploma, Guid> _diplomaRepository;
+    private readonly IUnitOfWork _unitOfWork;
 
-    public DeleteDiplomaHandler(AppDbContext context)
+    public DeleteDiplomaHandler(
+        IGenericRepository<Diploma, Guid> diplomaRepository,
+        IUnitOfWork unitOfWork)
     {
-        _context = context;
+        _diplomaRepository = diplomaRepository;
+        _unitOfWork = unitOfWork;
     }
 
     public async Task<DeleteDiplomaResult> Handle(
         DeleteDiplomaCommand request,
         CancellationToken cancellationToken)
     {
-        var diploma = await _context.Diplomas
+        var diploma = await _diplomaRepository.GetAll()
             .FirstOrDefaultAsync(
                 diploma => diploma.Id == request.Id,
                 cancellationToken);
@@ -30,9 +35,11 @@ public class DeleteDiplomaHandler
             return DeleteDiplomaResult.NotFound;
         }
 
-        var hasActiveEnrollments = await _context.Enrollments
+        var hasActiveEnrollments = await _diplomaRepository.GetAll()
             .AnyAsync(
-                enrollment => enrollment.DiplomaId == request.Id,
+                diploma => diploma.Id == request.Id &&
+                    diploma.Enrollments.Any(
+                        enrollment => !enrollment.IsDeleted),
                 cancellationToken);
 
         if (hasActiveEnrollments)
@@ -46,7 +53,7 @@ public class DeleteDiplomaHandler
         diploma.DeletedAt = now;
         diploma.UpdatedAt = now;
 
-        await _context.SaveChangesAsync(cancellationToken);
+        await _unitOfWork.SaveChangesAsync(cancellationToken);
 
         return DeleteDiplomaResult.Deleted;
     }

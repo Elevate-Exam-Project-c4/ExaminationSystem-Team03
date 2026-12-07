@@ -1,6 +1,7 @@
 ﻿
+using exam_system.Domain.Entities.Diplomas;
 using exam_system.Features.Diplomas.AdminUpdateDiploma.Commands;
-using exam_system.Persistence.Context;
+using exam_system.Persistence.DataAccess;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
@@ -9,18 +10,22 @@ namespace exam_system.Features.Diplomas.AdminUpdateDiploma.Handlers;
 public class UpdateDiplomaHandler
     : IRequestHandler<UpdateDiplomaCommand, bool>
 {
-    private readonly AppDbContext _context;
+    private readonly IGenericRepository<Diploma, Guid> _diplomaRepository;
+    private readonly IUnitOfWork _unitOfWork;
 
-    public UpdateDiplomaHandler(AppDbContext context)
+    public UpdateDiplomaHandler(
+        IGenericRepository<Diploma, Guid> diplomaRepository,
+        IUnitOfWork unitOfWork)
     {
-        _context = context;
+        _diplomaRepository = diplomaRepository;
+        _unitOfWork = unitOfWork;
     }
 
     public async Task<bool> Handle(
         UpdateDiplomaCommand request,
         CancellationToken cancellationToken)
     {
-        var diploma = await _context.Diplomas
+        var diploma = await _diplomaRepository.GetAll()
             .FirstOrDefaultAsync(
                 diploma => diploma.Id == request.Id,
                 cancellationToken);
@@ -38,7 +43,7 @@ public class UpdateDiplomaHandler
 
         diploma.UpdatedAt = DateTime.UtcNow;
 
-        await _context.SaveChangesAsync(cancellationToken);
+        await _unitOfWork.SaveChangesAsync(cancellationToken);
 
         return true;
     }
